@@ -1,0 +1,272 @@
+/* ============================================
+   PRODUCT VIEWER SECTION
+   ============================================ */
+
+.product-viewer-section {
+  padding: 120px 0;
+  color: #f5f5f7;
+  overflow: hidden;
+}
+
+.product-viewer-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 max(40px, 5vw);
+}
+
+/* Heading */
+.product-viewer-heading {
+  font-size: clamp(32px, 5vw, 56px);
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin: 0 0 20px;
+  text-align: center;
+}
+
+/* Layout */
+.product-viewer-content {
+  display: flex;
+  gap: 60px;
+  align-items: flex-start;
+  min-height: 600px;
+}
+
+/* ============================================
+   LEFT SIDE – FEATURE CONTROLS
+   ============================================ */
+
+.feature-controls {
+  width: clamp(300px, 28vw, 450px);
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  position: sticky;
+  top: 100px;
+}
+
+/* Arrow buttons */
+.feature-nav-arrows {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.nav-arrow {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.nav-arrow:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  transform: scale(1.05);
+}
+
+.nav-arrow:disabled {
+  opacity: 0.25;
+  cursor: not-allowed;
+}
+
+/* ============================================
+   FEATURE PILLS (CORE)
+   ============================================ */
+
+.feature-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+
+  align-items: flex-start;   /* already correct */
+  width: auto;               /* 🔑 IMPORTANT */
+}
+
+/* Base pill – COLLAPSED */
+.feature-pill {
+  display: inline-flex;
+  flex-direction: column;
+
+  align-self: flex-start;     /* 🔑 THIS is the key line */
+  width: auto;                /* not fit-content */
+  max-width: none;            /* remove constraint */
+
+  padding: 14px 20px;
+  border-radius: 32px;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  cursor: pointer;
+  overflow: hidden;
+
+  transition:
+    width 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    padding 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+
+/* Header row */
+.feature-pill-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+}
+
+/* Icon */
+.feature-pill-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.4);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.8);
+  transition: all 0.3s ease;
+}
+
+/* Label */
+.feature-pill-label {
+  font-size: 17px;
+  color: #f5f5f7;
+}
+
+/* Body – hidden when collapsed */
+.feature-pill-body {
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-6px);
+  overflow: hidden;
+
+  transition:
+    max-height 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.feature-pill-body p {
+  margin-top: 16px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(245, 245, 247, 0.75);
+}
+
+/* ============================================
+   ACTIVE (EXPANDED) STATE
+   ============================================ */
+
+.feature-pill.active {
+  width: 100%;                /* stretches ONLY when active */
+  max-width: 100%;
+
+  padding: 20px 28px;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.08)
+  );
+
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* Icon change */
+.feature-pill.active .feature-pill-icon {
+  background: #f5f5f7;
+  color: #000;
+  border-color: #f5f5f7;
+}
+
+/* Reveal description */
+.feature-pill.active .feature-pill-body {
+  max-height: 300px;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================================
+   RIGHT SIDE – FEATURE DISPLAY
+   ============================================ */
+
+.feature-display {
+  flex: 1;
+  position: relative;
+  min-height: 600px;
+  border-radius: 32px;
+  overflow: hidden;
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.4),
+    0 0 1px rgba(255, 255, 255, 0.1) inset;
+}
+
+/* Slideshow items */
+.feature-content {
+  position: absolute;
+  inset: 0;
+
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(120px);
+  filter: blur(12px);
+
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+
+  will-change: transform, opacity, filter;
+}
+
+.feature-content.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  filter: blur(0);
+  transition-delay: 0s, 0s, 0.08s;
+}
+
+.feature-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+
+@media (max-width: 900px) {
+  .product-viewer-content {
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .feature-controls {
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    top: 0;
+  }
+
+  .feature-display {
+    min-height: 500px;
+  }
+}

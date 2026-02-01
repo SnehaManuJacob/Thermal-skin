@@ -1,0 +1,17 @@
+.header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 16px 40px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 100;
+  background: rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+}
+
+.logo, .contact {
+  font-size: 14px;
+  letter-spacing: 0.08em;
+}
+
